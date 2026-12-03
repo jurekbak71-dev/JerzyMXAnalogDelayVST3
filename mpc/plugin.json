@@ -1,0 +1,15 @@
+{
+  "name": "MX Analog Delay MPC",
+  "manufacturer": "Jerzy Audio",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "JMXD",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "MX Delay",
+  "file32": "VST/mx-analog-delay-mpc-arm32.so",
+  "file64": "VST/mx-analog-delay-mpc-arm64.so",
+  "description": "Dual-engine nine-model analog delay with four effects slots."
+}
