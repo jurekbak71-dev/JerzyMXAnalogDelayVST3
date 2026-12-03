@@ -1,0 +1,54 @@
+name: Jerzy MPC Installer Windows
+on:
+  push:
+    branches: [mpc-installer]
+    paths:
+      - 'installer/**'
+      - '.github/workflows/mpc-installer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    defaults:
+      run:
+        working-directory: installer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Verify vendored SDK
+        run: |
+          python -c "import hashlib,pathlib; b=pathlib.Path('vendor/mpc_remote.py').read_bytes(); assert hashlib.sha1(('blob %d'%len(b)).encode()+bytes([0])+b).hexdigest()=='51b26666799203ffffe8ab7afcf23d1a4c480537'"
+      - name: Unit tests
+        run: python -m unittest -v test_installer
+      - name: Build standalone EXE
+        run: |
+          python -m pip install pyinstaller==6.12.0
+          python -m PyInstaller --clean --noconfirm --onefile --console --name JerzyMPCInstaller installer.py
+      - name: Run packaged GUI smoke test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath (Resolve-Path dist/JerzyMPCInstaller.exe) -ArgumentList '--smoke' -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'GUI smoke timed out' }
+          if ($p.ExitCode -ne 0) { throw "GUI smoke failed: $($p.ExitCode)" }
+      - name: Test packaged SSH askpass stdout
+        shell: pwsh
+        run: |
+          $env:SSH_ASKPASS_REQUIRE = 'force'
+          $env:MPC_ASKPASS_PW = 'test & | < > % !'
+          $actual = & .\dist\JerzyMPCInstaller.exe
+          if ($LASTEXITCODE -ne 0 -or $actual -ne $env:MPC_ASKPASS_PW) { throw 'Askpass failed' }
+          Remove-Item Env:MPC_ASKPASS_PW
+          Remove-Item Env:SSH_ASKPASS_REQUIRE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jerzy-MPC-Installer-Windows-x64
+          path: |
+            installer/dist/JerzyMPCInstaller.exe
+            installer/README.md
+            installer/vendor/LICENSE
+          if-no-files-found: error
