@@ -22,7 +22,7 @@ jobs:
           architecture: x64
       - name: Verify vendored SDK
         run: |
-          python -c "import hashlib,pathlib; b=pathlib.Path('vendor/mpc_remote.py').read_bytes(); assert hashlib.sha1(('blob %d'%len(b)).encode()+bytes([0])+b).hexdigest()=='51b26666799203ffffe8ab7afcf23d1a4c480537'"
+          python -c "import hashlib,pathlib; b=pathlib.Path('vendor/mpc_remote.py').read_bytes().replace(bytes([13,10]),bytes([10])); assert hashlib.sha1(('blob %d'%len(b)).encode()+bytes([0])+b).hexdigest()=='51b26666799203ffffe8ab7afcf23d1a4c480537'"
       - name: Unit tests
         run: python -m unittest -v test_installer
       - name: Build standalone EXE
