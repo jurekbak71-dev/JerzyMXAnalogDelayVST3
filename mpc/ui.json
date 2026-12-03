@@ -1,0 +1,989 @@
+{
+  "kit": "cyan",
+  "qlinkGroups": "rows",
+  "style": {
+    "background": "ff142423",
+    "accent": "ff43c5bc"
+  },
+  "pages": [
+    {
+      "name": "MAIN",
+      "controls": [
+        {
+          "param": "A Time",
+          "widget": "knob"
+        },
+        {
+          "param": "A Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "B Time",
+          "widget": "knob"
+        },
+        {
+          "param": "B Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "Mix",
+          "widget": "fader"
+        },
+        {
+          "param": "Routing",
+          "widget": "switch"
+        },
+        {
+          "param": "Input Trim",
+          "widget": "knob"
+        },
+        {
+          "param": "Output Trim",
+          "widget": "knob"
+        },
+        {
+          "param": "A Model",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "A Enable",
+          "widget": "switch"
+        },
+        {
+          "param": "B Model",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "B Enable",
+          "widget": "switch"
+        },
+        {
+          "param": "Condition",
+          "widget": "switch"
+        },
+        {
+          "param": "Bypass",
+          "widget": "switch"
+        },
+        {
+          "param": "Spillover",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "A CORE",
+      "controls": [
+        {
+          "param": "A Time",
+          "widget": "knob"
+        },
+        {
+          "param": "A Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "A Level",
+          "widget": "fader"
+        },
+        {
+          "param": "A Pan",
+          "widget": "knob"
+        },
+        {
+          "param": "A Model",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "A Enable",
+          "widget": "switch"
+        },
+        {
+          "param": "A Sync",
+          "widget": "switch"
+        },
+        {
+          "param": "A Division",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "A Duck",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "A Head 1 Pan",
+          "widget": "knob"
+        },
+        {
+          "param": "A Head 2 Pan",
+          "widget": "knob"
+        },
+        {
+          "param": "A Head 3 Pan",
+          "widget": "knob"
+        },
+        {
+          "param": "A Head 4 Pan",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "A Reel",
+      "controls": [
+        {
+          "param": "A Reel Mechanics",
+          "widget": "knob"
+        },
+        {
+          "param": "A Reel Wear",
+          "widget": "knob"
+        },
+        {
+          "param": "A Reel Spacing",
+          "widget": "knob"
+        },
+        {
+          "param": "A Reel Low Cut",
+          "widget": "knob"
+        },
+        {
+          "param": "A Reel Head Spread",
+          "widget": "knob"
+        },
+        {
+          "param": "A Reel Saturation",
+          "widget": "knob"
+        },
+        {
+          "param": "A Reel Play Head 1",
+          "widget": "switch"
+        },
+        {
+          "param": "A Reel Play Head 2",
+          "widget": "switch"
+        },
+        {
+          "param": "A Reel Play Head 3",
+          "widget": "switch"
+        },
+        {
+          "param": "A Reel Play Head 4",
+          "widget": "switch"
+        },
+        {
+          "param": "A Reel Feedback Head 1",
+          "widget": "switch"
+        },
+        {
+          "param": "A Reel Feedback Head 2",
+          "widget": "switch"
+        },
+        {
+          "param": "A Reel Feedback Head 3",
+          "widget": "switch"
+        },
+        {
+          "param": "A Reel Feedback Head 4",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "A Tape",
+      "controls": [
+        {
+          "param": "A Tape Tape Age",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tape Wow",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tape Flutter",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tape Crinkle",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tape Bias",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tape Low Contour",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tape Spring",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tape Machine Mode",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "A Oil",
+      "controls": [
+        {
+          "param": "A Oil Disc Wear",
+          "widget": "knob"
+        },
+        {
+          "param": "A Oil Viscosity",
+          "widget": "knob"
+        },
+        {
+          "param": "A Oil Static",
+          "widget": "knob"
+        },
+        {
+          "param": "A Oil Head Mix",
+          "widget": "knob"
+        },
+        {
+          "param": "A Oil Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "A Oil Drift",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "A Tube",
+      "controls": [
+        {
+          "param": "A Tube Mechanics",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tube Tape Age",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tube Bias",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tube Tube Preamp",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tube Record Level",
+          "widget": "knob"
+        },
+        {
+          "param": "A Tube Stereo Spread",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "A BBD",
+      "controls": [
+        {
+          "param": "A BBD Voice",
+          "widget": "switch"
+        },
+        {
+          "param": "A BBD Filter",
+          "widget": "knob"
+        },
+        {
+          "param": "A BBD Mod Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "A BBD Mod Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "A BBD Companding",
+          "widget": "knob"
+        },
+        {
+          "param": "A BBD BBD Noise",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "A Double",
+      "controls": [
+        {
+          "param": "A Double Saturation",
+          "widget": "knob"
+        },
+        {
+          "param": "A Double Wobble",
+          "widget": "knob"
+        },
+        {
+          "param": "A Double Blend",
+          "widget": "knob"
+        },
+        {
+          "param": "A Double Blend Type",
+          "widget": "switch"
+        },
+        {
+          "param": "A Double Stereo Width",
+          "widget": "knob"
+        },
+        {
+          "param": "A Double Auto-Flange",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "A Digital",
+      "controls": [
+        {
+          "param": "A Digital Converter",
+          "widget": "switch"
+        },
+        {
+          "param": "A Digital Delay 2 Ratio",
+          "widget": "knob"
+        },
+        {
+          "param": "A Digital Mod Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "A Digital Cross Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "A Digital Repeat Dynamics",
+          "widget": "knob"
+        },
+        {
+          "param": "A Digital Tone",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "A Space",
+      "controls": [
+        {
+          "param": "A Space Saturation",
+          "widget": "knob"
+        },
+        {
+          "param": "A Space Wow Flutter",
+          "widget": "knob"
+        },
+        {
+          "param": "A Space Tape Age",
+          "widget": "knob"
+        },
+        {
+          "param": "A Space Bass",
+          "widget": "knob"
+        },
+        {
+          "param": "A Space Treble",
+          "widget": "knob"
+        },
+        {
+          "param": "A Space Reverb",
+          "widget": "knob"
+        },
+        {
+          "param": "A Space Head Spread",
+          "widget": "knob"
+        },
+        {
+          "param": "A Space Twist",
+          "widget": "knob"
+        },
+        {
+          "param": "A Space Head 1",
+          "widget": "switch"
+        },
+        {
+          "param": "A Space Head 2",
+          "widget": "switch"
+        },
+        {
+          "param": "A Space Head 3",
+          "widget": "switch"
+        },
+        {
+          "param": "A Space Head 4",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "A 101",
+      "controls": [
+        {
+          "param": "A 101 Mode",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "A 101 Variation",
+          "widget": "knob"
+        },
+        {
+          "param": "A 101 Mod Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "A 101 Mod Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "A 101 Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "A 101 Stereo",
+          "widget": "knob"
+        },
+        {
+          "param": "A 101 Companding",
+          "widget": "knob"
+        },
+        {
+          "param": "A 101 BBD Grit",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "B CORE",
+      "controls": [
+        {
+          "param": "B Time",
+          "widget": "knob"
+        },
+        {
+          "param": "B Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "B Level",
+          "widget": "fader"
+        },
+        {
+          "param": "B Pan",
+          "widget": "knob"
+        },
+        {
+          "param": "B Model",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "B Enable",
+          "widget": "switch"
+        },
+        {
+          "param": "B Sync",
+          "widget": "switch"
+        },
+        {
+          "param": "B Division",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "B Duck",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "B Head 1 Pan",
+          "widget": "knob"
+        },
+        {
+          "param": "B Head 2 Pan",
+          "widget": "knob"
+        },
+        {
+          "param": "B Head 3 Pan",
+          "widget": "knob"
+        },
+        {
+          "param": "B Head 4 Pan",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "B Reel",
+      "controls": [
+        {
+          "param": "B Reel Mechanics",
+          "widget": "knob"
+        },
+        {
+          "param": "B Reel Wear",
+          "widget": "knob"
+        },
+        {
+          "param": "B Reel Spacing",
+          "widget": "knob"
+        },
+        {
+          "param": "B Reel Low Cut",
+          "widget": "knob"
+        },
+        {
+          "param": "B Reel Head Spread",
+          "widget": "knob"
+        },
+        {
+          "param": "B Reel Saturation",
+          "widget": "knob"
+        },
+        {
+          "param": "B Reel Play Head 1",
+          "widget": "switch"
+        },
+        {
+          "param": "B Reel Play Head 2",
+          "widget": "switch"
+        },
+        {
+          "param": "B Reel Play Head 3",
+          "widget": "switch"
+        },
+        {
+          "param": "B Reel Play Head 4",
+          "widget": "switch"
+        },
+        {
+          "param": "B Reel Feedback Head 1",
+          "widget": "switch"
+        },
+        {
+          "param": "B Reel Feedback Head 2",
+          "widget": "switch"
+        },
+        {
+          "param": "B Reel Feedback Head 3",
+          "widget": "switch"
+        },
+        {
+          "param": "B Reel Feedback Head 4",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "B Tape",
+      "controls": [
+        {
+          "param": "B Tape Tape Age",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tape Wow",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tape Flutter",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tape Crinkle",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tape Bias",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tape Low Contour",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tape Spring",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tape Machine Mode",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "B Oil",
+      "controls": [
+        {
+          "param": "B Oil Disc Wear",
+          "widget": "knob"
+        },
+        {
+          "param": "B Oil Viscosity",
+          "widget": "knob"
+        },
+        {
+          "param": "B Oil Static",
+          "widget": "knob"
+        },
+        {
+          "param": "B Oil Head Mix",
+          "widget": "knob"
+        },
+        {
+          "param": "B Oil Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "B Oil Drift",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "B Tube",
+      "controls": [
+        {
+          "param": "B Tube Mechanics",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tube Tape Age",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tube Bias",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tube Tube Preamp",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tube Record Level",
+          "widget": "knob"
+        },
+        {
+          "param": "B Tube Stereo Spread",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "B BBD",
+      "controls": [
+        {
+          "param": "B BBD Voice",
+          "widget": "switch"
+        },
+        {
+          "param": "B BBD Filter",
+          "widget": "knob"
+        },
+        {
+          "param": "B BBD Mod Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "B BBD Mod Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "B BBD Companding",
+          "widget": "knob"
+        },
+        {
+          "param": "B BBD BBD Noise",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "B Double",
+      "controls": [
+        {
+          "param": "B Double Saturation",
+          "widget": "knob"
+        },
+        {
+          "param": "B Double Wobble",
+          "widget": "knob"
+        },
+        {
+          "param": "B Double Blend",
+          "widget": "knob"
+        },
+        {
+          "param": "B Double Blend Type",
+          "widget": "switch"
+        },
+        {
+          "param": "B Double Stereo Width",
+          "widget": "knob"
+        },
+        {
+          "param": "B Double Auto-Flange",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "B Digital",
+      "controls": [
+        {
+          "param": "B Digital Converter",
+          "widget": "switch"
+        },
+        {
+          "param": "B Digital Delay 2 Ratio",
+          "widget": "knob"
+        },
+        {
+          "param": "B Digital Mod Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "B Digital Cross Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "B Digital Repeat Dynamics",
+          "widget": "knob"
+        },
+        {
+          "param": "B Digital Tone",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "B Space",
+      "controls": [
+        {
+          "param": "B Space Saturation",
+          "widget": "knob"
+        },
+        {
+          "param": "B Space Wow Flutter",
+          "widget": "knob"
+        },
+        {
+          "param": "B Space Tape Age",
+          "widget": "knob"
+        },
+        {
+          "param": "B Space Bass",
+          "widget": "knob"
+        },
+        {
+          "param": "B Space Treble",
+          "widget": "knob"
+        },
+        {
+          "param": "B Space Reverb",
+          "widget": "knob"
+        },
+        {
+          "param": "B Space Head Spread",
+          "widget": "knob"
+        },
+        {
+          "param": "B Space Twist",
+          "widget": "knob"
+        },
+        {
+          "param": "B Space Head 1",
+          "widget": "switch"
+        },
+        {
+          "param": "B Space Head 2",
+          "widget": "switch"
+        },
+        {
+          "param": "B Space Head 3",
+          "widget": "switch"
+        },
+        {
+          "param": "B Space Head 4",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "B 101",
+      "controls": [
+        {
+          "param": "B 101 Mode",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "B 101 Variation",
+          "widget": "knob"
+        },
+        {
+          "param": "B 101 Mod Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "B 101 Mod Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "B 101 Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "B 101 Stereo",
+          "widget": "knob"
+        },
+        {
+          "param": "B 101 Companding",
+          "widget": "knob"
+        },
+        {
+          "param": "B 101 BBD Grit",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "FX 1",
+      "controls": [
+        {
+          "param": "FX1 Type",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "FX1 Amount",
+          "widget": "fader"
+        },
+        {
+          "param": "FX1 Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "FX1 Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "FX1 Drive",
+          "widget": "knob"
+        },
+        {
+          "param": "FX1 Route",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "FX 2",
+      "controls": [
+        {
+          "param": "FX2 Type",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "FX2 Amount",
+          "widget": "fader"
+        },
+        {
+          "param": "FX2 Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "FX2 Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "FX2 Drive",
+          "widget": "knob"
+        },
+        {
+          "param": "FX2 Route",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "FX 3",
+      "controls": [
+        {
+          "param": "FX3 Type",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "FX3 Amount",
+          "widget": "fader"
+        },
+        {
+          "param": "FX3 Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "FX3 Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "FX3 Drive",
+          "widget": "knob"
+        },
+        {
+          "param": "FX3 Route",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "FX 4",
+      "controls": [
+        {
+          "param": "FX4 Type",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "FX4 Amount",
+          "widget": "fader"
+        },
+        {
+          "param": "FX4 Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "FX4 Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "FX4 Drive",
+          "widget": "knob"
+        },
+        {
+          "param": "FX4 Route",
+          "widget": "switch"
+        }
+      ]
+    }
+  ]
+}
