@@ -1,4 +1,4 @@
-"""Jerzy MPC Installer 0.3 — Akai SDK based desktop utility."""
+"""Jerzy MPC Installer 0.4 — Akai SDK based desktop utility."""
 import contextlib
 import concurrent.futures
 import hashlib
@@ -32,7 +32,7 @@ def valid_host(value):
         raise ValueError("Wpisz prywatny adres IPv4 MPC.")
     return str(ip)
 
-def check_zip(path):
+def inspect_zip(path):
     with zipfile.ZipFile(path) as z:
         entries=z.infolist()
         if not entries or len(entries)>20000 or sum(x.file_size for x in entries)>1024**3:
@@ -45,8 +45,33 @@ def check_zip(path):
             key=n.rstrip("/").casefold()
             if key in names: raise ValueError("Powtarzająca się ścieżka ZIP.")
             names.add(key)
-        if not any(e.filename.rstrip("/").split("/")[-1]=="plugin.json" for e in entries):
-            raise ValueError("Brak plugin.json w ZIP.")
+        manifests=[e for e in entries if not e.is_dir() and e.filename.rstrip("/").split("/")[-1]=="plugin.json"]
+        nested=[e for e in entries if not e.is_dir() and e.filename.lower().endswith(".zip")]
+        return bool(manifests),nested,sum(e.file_size for e in entries)
+
+def resolve_packages(path,work,depth=0,budget=None):
+    """Unwrap Actions artifacts safely; only direct plugin ZIPs reach the SDK."""
+    if budget is None: budget=[1024**3,32]
+    if depth>2: raise ValueError("Za głębokie zagnieżdżenie ZIP.")
+    direct,nested,size=inspect_zip(path)
+    budget[0]-=size; budget[1]-=1
+    if budget[0]<0 or budget[1]<0: raise ValueError("Przekroczono limit rozpakowania ZIP.")
+    if direct: return [str(path)]
+    if not nested: raise ValueError("Brak plugin.json i wewnętrznych pakietów ZIP.")
+    result=[]
+    with zipfile.ZipFile(path) as z:
+        for e in nested:
+            # Generated filenames, never extract archive-controlled paths.
+            with tempfile.NamedTemporaryFile(dir=work,suffix=".zip",delete=False) as out:
+                with z.open(e) as src: shutil.copyfileobj(src,out,65536)
+                child=out.name
+            result.extend(resolve_packages(child,work,depth+1,budget))
+    return result
+
+def check_zip(path):
+    with tempfile.TemporaryDirectory() as work:
+        resolve_packages(path,work)
+
 
 def load_settings():
     try: return valid_host(json.loads((ROOT/"settings.json").read_text())["host"])
@@ -129,12 +154,18 @@ def execute(host,action,drive="",package="",output="",password=None):
             elif action=="doctor":
                 if not sdk.action_doctor(ctx,drives): raise RuntimeError("Diagnostyka wykryła problemy.")
             elif action in ("add","update"):
-                check_zip(package)
+                packages=resolve_packages(package,work)
                 check_destination(selected)
+                # Validate all packages and the required architecture before any remote write.
+                for src in packages:
+                    for lp in sdk.load_sources(src,work):
+                        if lp.errors or ctx.arch not in lp.builds:
+                            raise RuntimeError(f"Nieprawidłowy pakiet {lp.folder}: {', '.join(lp.errors) or 'brak '+str(ctx.arch)}")
+                print(f"Rozpoznano {len(packages)} pakiet(y) ZIP wtyczek.")
                 if action=="update":
                     backup=ROOT/"backups"
                     if not sdk.action_export(ctx,[],True,str(backup)): raise RuntimeError("Kopia nieudana. Aktualizacja przerwana.")
-                if not sdk.action_add(ctx,[package],replace=action=="update"): raise RuntimeError("Instalacja nieudana. Sprawdź log.")
+                if not sdk.action_add(ctx,packages,replace=action=="update"): raise RuntimeError("Instalacja nieudana. Sprawdź log.")
             elif action=="backup":
                 if not sdk.action_export(ctx,[],True,output): raise RuntimeError("Eksport nieudany.")
             else: raise ValueError("Nieznana operacja.")

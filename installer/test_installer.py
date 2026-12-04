@@ -90,4 +90,31 @@ class InstallerTests(unittest.TestCase):
                 def text(self,cmd): return 0,"",""
             self.assertEqual(app.discover_drives(Remote()),[d])
 
+    def test_nested_actions_artifact(self):
+        with tempfile.TemporaryDirectory() as d:
+            inner=io.BytesIO()
+            with zipfile.ZipFile(inner,"w") as z: z.writestr("Effect/plugin.json","{}")
+            p=Path(d)/"artifact.zip"
+            with zipfile.ZipFile(p,"w") as z:
+                z.writestr("Effect-MPC.zip",inner.getvalue())
+                z.writestr("SHA256SUMS.txt","example")
+            app.check_zip(p)
+            packages=app.resolve_packages(p,d)
+            self.assertEqual(len(packages),1)
+            with zipfile.ZipFile(packages[0]) as z: self.assertIn("Effect/plugin.json",z.namelist())
+    def test_nested_unsafe(self):
+        with tempfile.TemporaryDirectory() as d:
+            inner=io.BytesIO()
+            with zipfile.ZipFile(inner,"w") as z:
+                z.writestr("plugin.json","{}")
+                z.writestr("../escape","bad")
+            p=Path(d)/"artifact.zip"
+            with zipfile.ZipFile(p,"w") as z: z.writestr("inner.zip",inner.getvalue())
+            with self.assertRaises(ValueError): app.check_zip(p)
+    def test_missing_manifest(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"artifact.zip"
+            with zipfile.ZipFile(p,"w") as z: z.writestr("log.txt","no plugin")
+            with self.assertRaises(ValueError): app.check_zip(p)
+
 if __name__=="__main__": unittest.main()

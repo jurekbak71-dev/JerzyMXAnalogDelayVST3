@@ -10,3 +10,6 @@ Bundled official SDK remote tool: commit c2a720c87dd68cec2d95fe0382099f9b279c370
 
 ## 0.3 — MPC One Gen 2
 Detects /storage (internal user content), prefers writable executable internal storage; noexec on removable media is a warning, not a copy prohibition. Read-only remains blocked. ARM architecture is determined by uname through SDK, no mount changes. No unattended restart. Existing settings retained. Tests use captured mount layout without device identifiers. Physical acceptance pending.
+
+## 0.4
+Accepts GitHub Actions outer ZIP containing inner installable plugin ZIPs, bounded recursive unpacking, validates all inner archive paths and required architecture before copying. Logs and checksum sidecars are not treated as plugins. Direct ZIP remains supported.
