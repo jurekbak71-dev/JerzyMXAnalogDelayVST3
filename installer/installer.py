@@ -1,4 +1,4 @@
-"""Jerzy MPC Installer 0.2 — Akai SDK based desktop utility."""
+"""Jerzy MPC Installer 0.3 — Akai SDK based desktop utility."""
 import contextlib
 import concurrent.futures
 import hashlib
@@ -79,6 +79,26 @@ def is_mpc(info):
     model=str(info.get("dt.model") or "")
     return bool(model and any(x in model.lower() for x in ("mpc","akai","inmusic")))
 
+# Preserve the pinned SDK file; adapt only its documented user storage mount.
+_sdk_discover_drives=sdk.discover_drives
+def discover_drives(remote):
+    drives=_sdk_discover_drives(remote)
+    rc,out,err=remote.text("cat /proc/mounts")
+    if rc!=0: raise RuntimeError("Nie można odczytać listy montowań MPC.")
+    for line in out.splitlines():
+        p=line.split()
+        if len(p)>=4 and sdk.unescape_mount(p[1])=="/storage" and p[2] in ("exfat","vfat","ext4","ntfs","ntfs3","fuseblk"):
+            if not any(d.mount=="/storage" for d in drives):
+                d=sdk.Drive(p[0],"/storage",p[2],p[3])
+                d.name="Pamięć wewnętrzna MPC"
+                drives.append(d)
+    return sorted(drives,key=lambda d:(not d.writable,d.noexec,not (d.mount=="/storage" or d.recommended),d.mount))
+
+def check_destination(selected):
+    if not selected.writable: raise RuntimeError("Dysk tylko do odczytu.")
+    if selected.noexec:
+        print("OSTRZEŻENIE: noexec — MPC może nie załadować wtyczki. Preferuj pamięć wewnętrzną.")
+
 def execute(host,action,drive="",package="",output="",password=None):
     host=valid_host(host)
     if not shutil.which("ssh"): raise RuntimeError("Włącz OpenSSH Client w opcjonalnych funkcjach Windows.")
@@ -94,7 +114,8 @@ def execute(host,action,drive="",package="",output="",password=None):
         if not is_mpc(info): raise RuntimeError("Nie potwierdzono modelu MPC. Operacja zablokowana.")
         print("Model:",info["dt.model"])
         print("\n".join(sdk.info_rows(host,info)))
-        drives=sdk.discover_drives(remote)
+        if action in ("add","update") and not sdk.device_arch(info): raise RuntimeError("Nieznana architektura MPC.")
+        drives=discover_drives(remote)
         if action=="connect": return [(d.mount,d.name,bool(d.writable),bool(d.noexec)) for d in drives]
         with tempfile.TemporaryDirectory() as work:
             if action=="restart":
@@ -102,14 +123,14 @@ def execute(host,action,drive="",package="",output="",password=None):
                 return
             selected=next((d for d in drives if d.mount==drive),None)
             if selected is None: raise RuntimeError("Dysk niedostępny. Połącz ponownie.")
-            ctx=sdk.Context(remote,info,selected,False,work)
+            ctx=sdk.Context(remote,info,selected,True,work)
             if action=="list":
                 exists,plugins=sdk.list_plugins(remote,selected); sdk.show_plugins(plugins,selected,exists)
             elif action=="doctor":
                 if not sdk.action_doctor(ctx,drives): raise RuntimeError("Diagnostyka wykryła problemy.")
             elif action in ("add","update"):
                 check_zip(package)
-                if not selected.writable or selected.noexec: raise RuntimeError("Dysk tylko do odczytu lub noexec.")
+                check_destination(selected)
                 if action=="update":
                     backup=ROOT/"backups"
                     if not sdk.action_export(ctx,[],True,str(backup)): raise RuntimeError("Kopia nieudana. Aktualizacja przerwana.")
@@ -225,7 +246,7 @@ def main(smoke=False):
             if action=="discover" and not messagebox.askyesno("Wykrywanie","Sprawdzić port SSH w tej podsieci /24? Wyniki to kandydaci, nie potwierdzone MPC."): return
             if action in ("add","update"):
                 if not Path(path).is_file(): raise ValueError("Wybierz ZIP.")
-                if not messagebox.askyesno("Potwierdzenie",f"{action}: {Path(path).name}\n{ip} / {target}\nAktualizacja tworzy kopię wszystkich wtyczek na dysku."): return
+                if not messagebox.askyesno("Potwierdzenie",f"{action}: {Path(path).name}\n{ip} / {target}\nAktualizacja tworzy kopię wszystkich wtyczek na dysku."+("\nUWAGA: noexec — wtyczka może się nie uruchomić." if "[noexec]" in drive.get() else "")): return
             if action=="backup":
                 out=filedialog.askdirectory(title="Folder kopii")
                 if not out: return

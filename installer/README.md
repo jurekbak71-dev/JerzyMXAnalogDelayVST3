@@ -7,3 +7,6 @@ MPC OS 3.10.1+, Enable Enhancements and External Plugin Support, Developer Mode 
 Select drive, choose ZIP or fetch latest successful MX Delay artifact. GitHub artifact download may require a read-only token with Actions read access. SHA-256 must match GitHub metadata. Install refuses replacement; Update first exports all plugins on the chosen drive to local backups and then replaces matching plugins. Restart is explicit and requires saved MPC project. Disable Developer Mode after use.
 
 Bundled official SDK remote tool: commit c2a720c87dd68cec2d95fe0382099f9b279c3707, MIT license in vendor/LICENSE. SDK checks file sizes after transfer. Never use on untrusted networks. Only install trusted plugins. Real MPC transfer and authentication must be tested on hardware; no claim of hardware acceptance.
+
+## 0.3 — MPC One Gen 2
+Detects /storage (internal user content), prefers writable executable internal storage; noexec on removable media is a warning, not a copy prohibition. Read-only remains blocked. ARM architecture is determined by uname through SDK, no mount changes. No unattended restart. Existing settings retained. Tests use captured mount layout without device identifiers. Physical acceptance pending.

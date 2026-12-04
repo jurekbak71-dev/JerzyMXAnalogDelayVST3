@@ -62,4 +62,32 @@ class InstallerTests(unittest.TestCase):
                 self.assertNotIn("StrictHostKeyChecking=no",cmd)
             finally: r.close()
 
+    def test_gen2_drives(self):
+        class Remote:
+            def text(self,cmd):
+                mounts="/dev/dm-0 / ext4 ro,relatime 0 0\n/dev/mmcblk0p12 /data ext4 rw 0 0\n/dev/loop0p1 /storage exfat rw,relatime 0 0\n/dev/mmcblk1p1 /media/rootfs exfat rw,nosuid,nodev,noexec 0 0\n"
+                return 0,mounts+("@@DF\nFilesystem 1024-blocks Used Available Capacity Mounted on\n" if "@@DF" in cmd else ""),""
+        drives=app.discover_drives(Remote())
+        self.assertEqual([d.mount for d in drives],["/storage","/media/rootfs"])
+        self.assertTrue(drives[0].writable)
+        self.assertFalse(drives[0].noexec)
+        self.assertTrue(drives[1].noexec)
+        self.assertEqual(drives[0].plugins_path,"/storage/VST2 Plugins")
+        self.assertEqual(app.sdk.device_arch({"arch":"aarch64"}),"arm64")
+        app.check_destination(drives[1])
+    def test_readonly_and_safe_order(self):
+        ro=app.sdk.Drive("/dev/a","/storage","exfat","ro")
+        sd=app.sdk.Drive("/dev/b","/media/card","exfat","rw,noexec")
+        with self.assertRaises(RuntimeError): app.check_destination(ro)
+        with patch.object(app,"_sdk_discover_drives",return_value=[sd]):
+            class Remote:
+                def text(self,cmd): return 0,"/dev/a /storage exfat ro 0 0",""
+            self.assertEqual([d.mount for d in app.discover_drives(Remote())],["/media/card","/storage"])
+    def test_existing_nvme(self):
+        d=app.sdk.Drive("/dev/nvme0n1","/nvme","ext4","rw")
+        with patch.object(app,"_sdk_discover_drives",return_value=[d]):
+            class Remote:
+                def text(self,cmd): return 0,"",""
+            self.assertEqual(app.discover_drives(Remote()),[d])
+
 if __name__=="__main__": unittest.main()
